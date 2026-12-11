@@ -1,29 +1,27 @@
 package com.nyfaria.petshop.client.renderers;
 
-import com.mojang.blaze3d.systems.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.*;
-import com.nyfaria.petshop.client.renderers.layer.*;
+import com.nyfaria.petshop.client.renderers.layer.PetCarryItemLayer;
 import com.nyfaria.petshop.entity.BasePet;
-import net.minecraft.client.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.entity.player.*;
-import net.minecraft.core.*;
-import net.minecraft.util.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.phys.*;
-import org.joml.*;
-import software.bernie.geckolib.cache.object.*;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.Vec3;
+
+import org.joml.Matrix4f;
+
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.util.*;
-
-import java.lang.Math;
 
 public class PetRenderer<T extends BasePet> extends GeoEntityRenderer<T> {
     public PetRenderer(EntityRendererProvider.Context renderManager, GeoModel<T> model) {
